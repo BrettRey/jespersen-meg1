@@ -7,7 +7,7 @@ Read `STATUS.md` and `DECISIONS.md` first. `README.md` has the seven-step workfl
 ## Hard rules
 
 - **Scans, page images and OCR output never go in git.** They live in `data/` (ignored). Reports in `reports/` carry statistics only.
-- **Licensed copies stay local.** The Routledge reissues available through the University of Toronto library are licensed e-books. Don't send their pages to any external model (Astra, Muse, OpenRouter, or the Claude API) until the licence terms have been checked and recorded in `DECISIONS.md`. Tesseract runs locally and is fine.
+- **Licensed copies stay local.** The Routledge reissues are licensed e-books. Don't send their pages to any external model (Astra, Muse, OpenRouter, or the Claude API) until the licence terms have been checked and recorded in `DECISIONS.md`. Tesseract runs locally and is fine.
 - **Step 2 uses no language models.** `pipeline/firstpass.py` is deterministic Python and Tesseract.
 - **Transcription is exact until the misprint policy is settled.** Models must flag a suspected misprint, never silently fix it. The pilot found that cheap readers correct Jespersen's misprints (e.g. *twopencc*), and two readers make the same correction, so no disagreement exposes it.
 - **Hyphen vs length mark.** In this typeface a hyphen inside brackets is wider than tall and sits at mid-height; Jespersen's length mark is a roughly square dot at the top of the letters. Put this in every transcription prompt.
